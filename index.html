@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Planner - Dark Academia Boho</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @page {
+            size: 8.5in 11in;
+            margin: 0.5in;
+        }
+
+        body {
+            font-family: 'Georgia', 'Garamond', serif;
+            background: #faf9f6;
+            color: #3d3d3d;
+            line-height: 1.4;
+            width: 8.5in;
+            height: 11in;
+            padding: 0.5in;
+            margin: 0 auto;
+        }
+
+        /* Header Section */
+        .header {
+            border-bottom: 2px solid #a67c52;
+            padding-bottom: 0.4in;
+            margin-bottom: 0.3in;
+            position: relative;
+        }
+
+        .header::before {
+            content: "🌿";
+            position: absolute;
+            right: 0;
+            top: -0.15in;
+            font-size: 1.5rem;
+            opacity: 0.6;
+        }
+
+        .header::after {
+            content: "🌿";
+            position: absolute;
+            left: 0;
+            top: -0.15in;
+            font-size: 1.5rem;
+            opacity: 0.6;
+        }
+
+        .date-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.15in;
+        }
+
+        .date-field {
+            font-size: 0.9rem;
+            color: #6b8e71;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .date-input {
+            border: none;
+            border-bottom: 1px solid #a67c52;
+            background: transparent;
+            padding: 0.05in;
+            font-family: 'Georgia', serif;
+            width: 2in;
+            text-align: center;
+            color: #3d3d3d;
+        }
+
+        .quote-section {
+            font-size: 0.75rem;
+            font-style: italic;
+            color: #8b7355;
+            margin-top: 0.1in;
+            line-height: 1.3;
+        }
+
+        /* Title */
+        .page-title {
+            font-size: 1.8rem;
+            text-align: center;
+            color: #2c2c2c;
+            margin-bottom: 0.2in;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        /* Priorities Section */
+        .priorities-section {
+            background: rgba(166, 124, 82, 0.08);
+            border-left: 3px solid #a67c52;
+            padding: 0.2in;
+            margin-bottom: 0.25in;
+            border-radius: 2px;
+        }
+
+        .section-title {
+            font-size: 0.8rem;
+            color: #6b8e71;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.1in;
+        }
+
+        .priority-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.08in;
+            font-size: 0.75rem;
+        }
+
+        .checkbox {
+            width: 0.15in;
+            height: 0.15in;
+            border: 1px solid #a67c52;
+            margin-right: 0.1in;
+            flex-shrink: 0;
+            border-radius: 1px;
+        }
+
+        .priority-text {
+            color: #3d3d3d;
+            flex-grow: 1;
+            border-bottom: 1px dotted #d4c5b9;
+        }
+
+        /* Schedule Section */
+        .schedule-section {
+            margin-bottom: 0.25in;
+        }
+
+        .schedule-container {
+            font-size: 0.65rem;
+            line-height: 1.2;
+        }
+
+        .time-block {
+            display: flex;
+            border-bottom: 1px solid #e8dfd4;
+            padding: 0.08in 0;
+            min-height: 0.28in;
+        }
+
+        .time-slot {
+            width: 0.5in;
+            color: #8b7355;
+            font-weight: 600;
+            flex-shrink: 0;
+            padding-right: 0.1in;
+        }
+
+        .time-activity {
+            flex-grow: 1;
+            border-left: 1px solid #d4c5b9;
+            padding-left: 0.1in;
+            color: #3d3d3d;
+        }
+
+        /* To-Do List Section */
+        .todo-section {
+            background: rgba(107, 142, 113, 0.06);
+            border-left: 3px solid #6b8e71;
+            padding: 0.15in;
+            margin-bottom: 0.2in;
+            border-radius: 2px;
+        }
+
+        .todo-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 0.08in;
+            font-size: 0.75rem;
+        }
+
+        .todo-checkbox {
+            width: 0.12in;
+            height: 0.12in;
+            border: 1px solid #6b8e71;
+            margin-right: 0.1in;
+            margin-top: 0.03in;
+            flex-shrink: 0;
+            border-radius: 1px;
+        }
+
+        .todo-text {
+            border-bottom: 1px dotted #d4c5b9;
+            flex-grow: 1;
+            padding-bottom: 0.02in;
+        }
+
+        /* Footer Section */
+        .footer-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.15in;
+            font-size: 0.7rem;
+            margin-top: 0.15in;
+        }
+
+        .footer-item {
+            border-top: 1px solid #a67c52;
+            padding-top: 0.08in;
+        }
+
+        .footer-label {
+            color: #8b7355;
+            font-weight: 600;
+            font-size: 0.65rem;
+            margin-bottom: 0.05in;
+        }
+
+        .footer-content {
+            height: 0.4in;
+            border: 1px dotted #d4c5b9;
+            padding: 0.05in;
+            background: rgba(250, 249, 246, 0.5);
+            border-radius: 1px;
+        }
+
+        /* Botanical accent line */
+        .botanical-divider {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #a67c52;
+            opacity: 0.6;
+            margin: 0.1in 0;
+            letter-spacing: 0.3in;
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0.5in;
+            }
+            .date-input {
+                border-color: #a67c52;
+            }
+        }
+
+        /* Line art borders */
+        .decorative-corner {
+            font-size: 1rem;
+            opacity: 0.4;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="date-section">
+            <span class="date-field">Date:</span>
+            <input type="text" class="date-input" placeholder="MM / DD / YYYY">
+        </div>
+        <div class="quote-section">
+            ✦ <em>"Every moment is a fresh beginning." – T.S. Eliot</em> ✦
+        </div>
+    </div>
+
+    <h1 class="page-title">Daily Planner</h1>
+
+    <!-- Top 3 Priorities -->
+    <div class="priorities-section">
+        <div class="section-title">✓ Top 3 Priorities</div>
+        <div class="priority-item">
+            <div class="checkbox"></div>
+            <div class="priority-text">&nbsp;</div>
+        </div>
+        <div class="priority-item">
+            <div class="checkbox"></div>
+            <div class="priority-text">&nbsp;</div>
+        </div>
+        <div class="priority-item">
+            <div class="checkbox"></div>
+            <div class="priority-text">&nbsp;</div>
+        </div>
+    </div>
+
+    <div class="botanical-divider">~ 🌿 ~</div>
+
+    <!-- Time-Blocked Schedule -->
+    <div class="schedule-section">
+        <div class="section-title">⏰ Schedule</div>
+        <div class="schedule-container">
+            <div class="time-block">
+                <div class="time-slot">5:00</div>
+                <div class="time-activity"></div>
+            </div>
+            <div class="time-block">
+                <div class="time-slot">6:00</div>
+                <div class="time-activity"></div>
+            </div>
+            <div class="time-block">
+                <div class="time-slot">7:00</div>
+                <div class="time-activity"></div>
+            </div>
+            <div class="time-block">
+                <div class="time-slot">8:00</div>
+                <div class="time-activity"></div>
+            </div>
+            <div class="time-block">
+                <div class="time-slot">9:00</div>
+                <div class="time-activity"></div>
+            </div>
+            <div class="time-block">
+                <div class="time-slot">10:00</div>
+                <div class="time-activity"></div>
+            </div>
+            <div class="time-block">
+                <div class="time-slot">11:00</div>
+                <div class="time-activity"></div>
+            </div>
+            <div class="time-block">
+                <div class="time-slot">12:00</div>
+                <div class="time-activity"></div>
+            </div>
+            <div class="time-block">
+                <div class="time-slot">1:00</div>
+                <div class="time-activity"></div>
+            </div>
+            <div class="time-block">
+                <div class="time-slot">2:00</div>
+                <div class="time-activity"></div>
+            </div>
+            <div class="time-block">
+                <div class="time-slot">3:00</div>
+                <div class="time-activity"></div>
+            </div>
+            <div class="time-block">
+                <div class="time-slot">4:00</div>
+                <div class="time-activity"></div>
+            </div>
+            <div class="time-block">
+                <div class="time-slot">5:00</div>
+                <div class="time-activity"></div>
+            </div>
+            <div class="time-block">
+                <div class="time-slot">6:00</div>
+                <div class="time-activity"></div>
+            </div>
+            <div class="time-block">
+                <div class="time-slot">7:00</div>
+                <div class="time-activity"></div>
+            </div>
+            <div class="time-block">
+                <div class="time-slot">8:00</div>
+                <div class="time-activity"></div>
+            </div>
+            <div class="time-block">
+                <div class="time-slot">9:00</div>
+                <div class="time-activity"></div>
+            </div>
+            <div class="time-block">
+                <div class="time-slot">10:00</div>
+                <div class="time-activity"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="botanical-divider">~ 🌿 ~</div>
+
+    <!-- To-Do List -->
+    <div class="todo-section">
+        <div class="section-title">✎ To-Do List</div>
+        <div class="todo-item">
+            <div class="todo-checkbox"></div>
+            <div class="todo-text">&nbsp;</div>
+        </div>
+        <div class="todo-item">
+            <div class="todo-checkbox"></div>
+            <div class="todo-text">&nbsp;</div>
+        </div>
+        <div class="todo-item">
+            <div class="todo-checkbox"></div>
+            <div class="todo-text">&nbsp;</div>
+        </div>
+        <div class="todo-item">
+            <div class="todo-checkbox"></div>
+            <div class="todo-text">&nbsp;</div>
+        </div>
+    </div>
+
+    <!-- Footer Section: Notes, Water Tracker, Mood Tracker -->
+    <div class="footer-section">
+        <div class="footer-item">
+            <div class="footer-label">💭 Notes</div>
+            <div class="footer-content"></div>
+        </div>
+        <div class="footer-item">
+            <div class="footer-label">💧 Water Intake</div>
+            <div class="footer-content"></div>
+        </div>
+    </div>
+
+    <div style="margin-top: 0.1in;">
+        <div class="footer-item">
+            <div class="footer-label">🌙 Mood & Reflection</div>
+            <div class="footer-content" style="height: 0.5in;"></div>
+        </div>
+    </div>
+
+</body>
+</html>
